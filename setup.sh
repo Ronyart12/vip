@@ -390,6 +390,19 @@ LimitNPROC=65535
 [Install]
 WantedBy=multi-user.target
 EOF
+mkdir -p /var/log/xray && \
+touch /var/log/xray/access.log /var/log/xray/error.log && \
+chown -R www-data:www-data /var/log/xray && \
+chmod 755 /var/log/xray && \
+chmod 644 /var/log/xray/access.log /var/log/xray/error.log && \
+apt-get update && \
+apt-get install -y wget unzip && \
+wget -O /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip && \
+unzip -o /tmp/xray.zip -d /usr/local/bin/ xray && \
+chmod +x /usr/local/bin/xray && \
+systemctl daemon-reload && \
+systemctl restart xray && \
+systemctl status xray --no-pager -l
 print_success "Konfigurasi Packet"
 }
 function ssh(){
